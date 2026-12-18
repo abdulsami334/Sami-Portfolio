@@ -14,13 +14,13 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
         <div>
           <Reveal className="mb-6 flex flex-wrap items-center gap-3">
-            <Badge>Junior AI Developer @ ChildLife Foundation</Badge>
-            <TypingLine phrases={["Real-time voice agents", "YOLO11 computer vision", "ASP.NET Core + FastAPI", "Clean, tested backends"]} />
+            <Badge>AI Engineer · Software Engineering</Badge>
+            <TypingLine phrases={profile.heroPhrases} />
           </Reveal>
           <HeroTitle />
           <Reveal delay={0.15}>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">{profile.headline}</p>
-            <p className="mt-4 max-w-2xl leading-8 text-muted-foreground">{profile.intro}</p>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">{profile.heroSubheadline}</p>
+            <p className="mt-4 max-w-2xl leading-8 text-muted-foreground">{profile.heroSupporting}</p>
           </Reveal>
           <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" variant="accent" className="rounded-full">
@@ -44,7 +44,7 @@ export function HeroSection() {
             <Button asChild size="lg" variant="outline" className="rounded-full">
               <a href={`mailto:${profile.email}`}>
                 <Mail className="h-4 w-4" />
-                Contact
+                Get in touch
               </a>
             </Button>
           </Reveal>
@@ -60,7 +60,7 @@ export function HeroSection() {
             ))}
           </div>
           <a href="#about" className="mt-4 flex items-center justify-between rounded-md border bg-background/42 p-4 text-sm text-muted-foreground hover:text-foreground">
-            Scroll the engineering story
+            See the work behind it
             <ArrowDown className="h-4 w-4" />
           </a>
         </Reveal>

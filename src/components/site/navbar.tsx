@@ -19,7 +19,7 @@ export function Navbar() {
           <span className="hidden text-sm font-medium sm:block">{profile.displayName}</span>
         </a>
         <div className="hidden items-center gap-1 lg:flex">
-          {navigation.slice(0, 6).map((item) => (
+          {navigation.slice(0, 7).map((item) => (
             <a key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
               {item.label}
             </a>

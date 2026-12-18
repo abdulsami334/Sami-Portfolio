@@ -17,14 +17,15 @@ export function HeroTitle() {
   }, []);
 
   return (
-    <h1 ref={ref} className="text-balance text-5xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">
-      <span className="inline-block text-accent">AI</span>{" "}
-      <span className="inline-block">and</span>{" "}
-      <span className="inline-block">backend</span>{" "}
-      <span className="inline-block">systems</span>{" "}
-      <span className="inline-block">built</span>{" "}
-      <span className="inline-block">for</span>{" "}
-      <span className="inline-block">production.</span>
+    <h1 ref={ref} className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+      <span className="inline-block">I</span>{" "}
+      <span className="inline-block">build</span>{" "}
+      <span className="inline-block text-accent">AI-powered</span>{" "}
+      <span className="inline-block text-accent">systems</span>{" "}
+      <span className="inline-block">that</span>{" "}
+      <span className="inline-block">solve</span>{" "}
+      <span className="inline-block">real-world</span>{" "}
+      <span className="inline-block">problems.</span>
     </h1>
   );
 }

@@ -22,7 +22,8 @@ export type Experience = {
 
 export type Project = {
   title: string;
-  category: "Voice AI" | "Computer Vision" | "Backend Systems" | "LLM Systems" | "Applied AI" | "Mobile";
+  tier: "flagship" | "more";
+  category: "Voice AI" | "Computer Vision" | "Backend Systems" | "Applied AI" | "Mobile";
   status: string;
   description: string;
   problem: string;
@@ -44,4 +45,13 @@ export type ArchitectureItem = {
   title: string;
   description: string;
   nodes: string[];
+};
+
+export type Capability = {
+  title: string;
+  tagline: string;
+  icon: IconComponent;
+  items: string[];
+  proofLabel: string;
+  proof: string;
 };

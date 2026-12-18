@@ -5,6 +5,7 @@ import { ArchitectureSection } from "@/components/sections/architecture";
 import { ExperienceSection } from "@/components/sections/experience";
 import { GitHubSection } from "@/components/sections/github-section";
 import { HeroSection } from "@/components/sections/hero";
+import { CapabilitiesSection } from "@/components/sections/capabilities";
 import { ProjectsSection } from "@/components/sections/projects";
 import { ResumeContactSection } from "@/components/sections/resume-contact";
 import { SkillsSection } from "@/components/sections/skills";
@@ -52,6 +53,7 @@ export default function Home() {
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
+        <CapabilitiesSection />
         <ArchitectureSection />
         <GitHubSection />
         <AchievementsSection />

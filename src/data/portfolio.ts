@@ -6,16 +6,19 @@ import {
   Database,
   Github,
   GraduationCap,
+  Images,
   Linkedin,
+  ListChecks,
   Mail,
   Mic,
-  ScanSearch,
+  PhoneCall,
   ServerCog,
   Trophy,
+  Workflow,
   Wrench
 } from "lucide-react";
 import { SiDocker, SiDotnet, SiFastapi, SiGit, SiMongodb, SiMysql, SiOnnx, SiOpencv, SiPostgresql, SiPytest, SiPython, SiPytorch, SiSharp } from "react-icons/si";
-import type { ArchitectureItem, Experience, Project, SkillGroup } from "@/lib/types";
+import type { ArchitectureItem, Capability, Experience, Project, SkillGroup } from "@/lib/types";
 
 export const profile = {
   name: "Abdul Sami Ghuri",
@@ -31,6 +34,11 @@ export const profile = {
   headline: "I build AI and backend systems that hold up outside the demo: voice agents, computer vision and the APIs around them.",
   intro:
     "Junior AI Developer at ChildLife Foundation, working in Python (FastAPI) and C# (ASP.NET Core, SQL Server). I start from the real-world problem, weigh the trade-offs, and test against real calls, real field images and real users before calling something done.",
+  heroSubheadline:
+    "I'm a Software Engineer using Python, C# and AI to build backend systems, automation and integrations that improve real business workflows.",
+  heroSupporting:
+    "At ChildLife Foundation, I built an AI voice agent that helps automate a healthcare intake workflow: it speaks with parents in Urdu and Punjabi and prepares a summary for the clinical team. It is currently in user acceptance testing.",
+  heroPhrases: ["AI agents and voice automation", "Backend APIs in Python and C#", "System and API integrations", "Computer vision for the field"],
   openTo: ["AI Engineer", "Backend Engineer (Python / .NET)", "Forward Deployed Engineer", "Applied AI / Computer Vision"],
   social: [
     { label: "GitHub", href: "https://github.com/abdulsami334", icon: Github },
@@ -41,9 +49,9 @@ export const profile = {
 
 export const recruiterSignals = [
   { label: "Clinical protocols in the AI voice agent", value: "16", icon: Mic },
-  { label: "YOLO11n test mAP50 on CropGuard", value: "0.77", icon: ScanSearch },
-  { label: "CGPA, BS Software Engineering", value: "3.59", icon: GraduationCap },
-  { label: "Merit scholarships", value: "4x", icon: Trophy }
+  { label: "Simultaneous live calls verified on Azure", value: "3", icon: PhoneCall },
+  { label: "Automated tests passing on CropGuard's scanning service", value: "127", icon: ListChecks },
+  { label: "Labelled images used to train CropGuard's detector", value: "11,574", icon: Images }
 ];
 
 export const about =
@@ -60,7 +68,7 @@ export const skills: SkillGroup[] = [
     title: "Voice and LLM",
     summary: "Real-time speech pipelines and LLMs wired into existing systems.",
     icon: Bot,
-    skills: ["LLM Integration", "Azure OpenAI", "Azure Speech (STT, TTS)", "Infobip Telephony", "Prompt Engineering", "Structured Outputs"]
+    skills: ["LLM Integration", "Azure OpenAI", "Azure Speech (STT, TTS)", "Prompt Engineering", "Structured Outputs"]
   },
   {
     title: "Computer Vision and ML",
@@ -94,18 +102,17 @@ export const experiences: Experience[] = [
     company: "ChildLife Foundation",
     period: "Aug 2026 - Present",
     logo: "CLF",
-    summary: "Building AI systems with doctors for pediatric care: a Python backend for an AI calling agent, plus C# work in the hospital's ASP.NET EMR.",
+    summary: "Building an AI voice agent for a healthcare intake workflow (Python backend, currently in user acceptance testing), plus C# fixes in the organisation's ASP.NET EMR.",
     achievements: [
-      "Partnered with doctors to automate repetitive pediatric intake: an AI agent phones parents in Urdu or Punjabi, follows 16 clinical question protocols and sends an English summary to the EMR.",
-      "Built the FastAPI REST and WebSocket API: endpoints to start and track calls and store records, plus a /media WebSocket that streams call audio through speech to text, LLM and text to speech, with blocking work moved off the event loop.",
-      "Secured the API with per-route API keys checked in constant time, allow-listed call IDs against path traversal, and used parameterised SQL throughout.",
-      "Designed versioned, append-only config tables in Azure SQL and wrote 6 stored procedures, 4 functions and 2 views with transactions, so staff can change or roll back clinical questions from SSMS; the service reloads new versions within 60 seconds without a restart.",
-      "Integrated with the EMR's REST API through background worker threads that take the next patient, place the call, report the outcome and send the summary, with timeouts, retries and crash-safe loops.",
-      "Wrote 21 automated test scripts run in isolated temp folders with all external services stubbed, plus a stored-procedure test suite on SQL Server LocalDB.",
-      "Verified 3 simultaneous live calls on 3 mobile networks, cut the largest fixed turn delay from 1200 ms to 500 ms, and deployed the service to Azure App Service.",
-      "In the C# ASP.NET EMR, fixed the WHO Plan C dehydration fluid calculation that feeds the Azure OpenAI prompt, and the parser that turns the AI's fluid suggestions into order rows."
+      "Worked with doctors to automate a repetitive intake step: an AI voice agent calls parents in Urdu or Punjabi, follows 16 clinical question protocols and prepares an English summary for the clinical team.",
+      "Built the Python (FastAPI) backend: REST endpoints to start and track calls, and a real-time WebSocket audio pipeline (speech to text, LLM, text to speech) that keeps several live calls responsive in one process.",
+      "Integrated with the existing EMR through its REST API: background workers take the next patient from the queue, place the call, report the outcome and post the summary, with timeouts and retries.",
+      "Deployed the voice service to Azure App Service for UAT and verified 3 simultaneous live calls on 3 mobile networks.",
+      "Designed versioned, append-only clinical configuration in Azure SQL (T-SQL stored procedures, functions and views) so question sets can be changed or rolled back without a code release. Built and tested on SQL Server LocalDB; not yet enabled or tested in UAT.",
+      "Wrote 34 automated test scripts that run with all external services stubbed; all 34 pass. Added a separate stored-procedure test suite on SQL Server LocalDB.",
+      "In the C# ASP.NET EMR, corrected the WHO Plan C dehydration fluid calculation used in the AI prompts, and fixed the parsing of multi-phase fluid suggestions into separate order rows."
     ],
-    technologies: ["Python", "FastAPI", "WebSockets", "REST APIs", "Azure SQL", "T-SQL", "pyodbc", "Azure OpenAI", "Azure Speech", "Infobip", "Azure App Service", "C#", "ASP.NET"]
+    technologies: ["Python", "FastAPI", "WebSockets", "REST APIs", "Azure SQL", "T-SQL", "Azure OpenAI", "Azure Speech", "Azure App Service", "C#", "ASP.NET"]
   },
   {
     role: "Full Stack Developer Intern",
@@ -138,92 +145,96 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: "AI Calling Assistant",
+    tier: "flagship",
     category: "Voice AI",
-    status: "ChildLife Foundation · in Azure UAT",
+    status: "ChildLife Foundation · in UAT",
     description:
-      "A real-time AI voice agent that phones parents in Urdu or Punjabi, runs 16 clinical intake protocols and writes an English summary into the organization's existing .NET EMR.",
+      "A real-time AI voice agent that calls parents in Urdu or Punjabi, runs 16 clinical intake protocols and prepares an English summary in the organisation's existing EMR.",
     problem:
       "Pediatric intake is repetitive question-and-answer work, and parents have to be reached by phone in Urdu or Punjabi, not through an English web form.",
     solution:
       "An agent that takes the next job from the EMR, calls the parent, follows the right clinical protocol and posts an English summary back, so physician assistants start from a completed history.",
     architecture:
-      "EMR queue API (next job, attempt outcome, summary) feeds Python worker threads. Each call goes through Infobip to a FastAPI media server over WebSockets, then Azure Speech to text, Azure OpenAI and Azure Speech text to speech. Call records live in Azure SQL; the service runs on Azure App Service.",
+      "The EMR's patient queue feeds Python worker threads. Each call streams over WebSockets to a FastAPI media server: speech to text, Azure OpenAI, then text to speech. The service runs on Azure App Service for UAT.",
     challenges: [
       "Keeping several live calls responsive inside one server process",
       "Making sure overlapping calls can never mix up summaries",
       "Live calls dropping during testing",
-      "A model that might leave out a red-flag symptom"
+      "A summary model that could drop a key symptom from a garbled answer"
     ],
     decisions: [
       "Ran blocking SDK calls off the event loop; verified with 3 simultaneous calls on 3 networks",
       "Keyed every record by the call-leg ID",
       "Traced the drops to a dev tunnel (WebSocket close 1005) and moved to Azure App Service",
-      "Red-flag URGENT lines are added by code, not left to the model"
+      "After a UAT call where the summary dropped a key symptom, rewrote the summary rules so clearly named key signs are always listed for the clinician to confirm"
     ],
-    stack: ["Python", "FastAPI", "WebSockets", "Azure OpenAI", "Azure Speech", "Infobip", "Azure SQL", "Azure App Service", ".NET EMR"],
-    metrics: ["16 clinical protocols", "3 simultaneous calls verified", "Turn delay 1200 → 500 ms", "Urdu and Punjabi"],
+    stack: ["Python", "FastAPI", "WebSockets", "Azure OpenAI", "Azure Speech", "Azure SQL", "Azure App Service", ".NET EMR"],
+    metrics: ["16 clinical protocols", "3 simultaneous calls verified", "34 test scripts passing (stubbed)", "Urdu and Punjabi"],
     links: {},
     note: "Work project · code is private"
   },
   {
     title: "CropGuard AI",
+    tier: "flagship",
     category: "Computer Vision",
     status: "Final Year Project · Team Lead (AI and Backend)",
     description:
-      "A field-scanning system for early crop disease detection across rice, cotton and wheat: a YOLO11n detector, a tested FastAPI scanning service and an ASP.NET Core 10 backend.",
+      "A field-scanning system for early crop disease detection across rice, cotton and wheat: a YOLO11n detector in a tested FastAPI service, an ASP.NET Core 10 backend and a React web panel.",
     problem:
-      "A leaf classifier that looks great on lab photos fails in the field. Our CNN scored 95.6% on its test set but about 55% on an independent rice field dataset, and raised false alarms on field images.",
+      "Our CNN classifier scored about 95% on its held-out test set but only 54.6% on 670 independent rice field photos, and flagged healthy fields as diseased.",
     solution:
       "Moved to object detection with YOLO11n and wrapped it in a scanning service that drops bad frames and only confirms a disease once it is seen in 2 or more frames.",
     architecture:
-      "Phone frames go to a FastAPI scan service: blur and duplicate-frame filter, YOLO11n on ONNX Runtime (CPU), crop filter, multi-frame confirmation and XGBoost severity. Around it, an ASP.NET Core 10 Web API in Clean Architecture (Api, Core and Infrastructure projects) uses EF Core code-first on SQL Server: 9 tables built through 7 migrations, including a scan job queue and an SMS outbox. JWT role-based auth is in progress.",
+      "Phone frames go to a FastAPI scan service: blur and duplicate-frame filter, YOLO11n on ONNX Runtime (CPU), crop filter, multi-frame confirmation and XGBoost severity. The ASP.NET Core 10 Web API (Clean Architecture) calls it over HTTP. It uses EF Core code-first on SQL Server (11 tables, 12 migrations), JWT role-based auth for officers and admins, and background workers for scan jobs and an SMS outbox with retries (SMS provider not yet connected). A React 19 + Vite web panel with Leaflet maps consumes the API.",
     challenges: [
       "The gap between lab accuracy and real field images",
       "Public wheat datasets that box only one diseased leaf per photo",
       "Phone video full of blurry and repeated frames",
-      "Keeping Python preprocessing and .NET results identical"
+      "Long phone videos and slow ML calls blocking the API"
     ],
     decisions: [
-      "Reported the 55% field result next to the 95.6% test score",
+      "Reported the 54.6% field result next to the ~95% test score",
       "Kept YOLO v1 after three experiments that did not beat it",
-      "Kept ML in Python, pinned by 111 tests, instead of re-writing it in C#",
-      "Designed scans as queued jobs and alerts as an SMS outbox with retries"
+      "Kept ML in a Python service pinned by 127 tests, called from .NET over HTTP, instead of rewriting it in C#",
+      "Ran scans as queued background jobs and alerts as an SMS outbox with retries"
     ],
-    stack: ["Python", "YOLO11", "ONNX Runtime", "OpenCV", "XGBoost", "FastAPI", "pytest", "C#", "ASP.NET Core 10", "EF Core", "SQL Server", "Clean Architecture"],
-    metrics: ["11,574 labelled images", "14 classes, 3 crops", "0.77 mAP50 on test split", "111 pytest tests"],
+    stack: ["Python", "YOLO11", "ONNX Runtime", "OpenCV", "XGBoost", "FastAPI", "pytest", "C#", "ASP.NET Core 10", "EF Core", "SQL Server", "xUnit", "React", "Leaflet"],
+    metrics: ["11,574 labelled images", "0.77 mAP50 on test split", "127 pytest tests passing", "126 xUnit tests passing"],
     links: {},
     note: "Repository is private for now"
   },
   {
     title: "ApplyFlow AI",
+    tier: "flagship",
     category: "Backend Systems",
     status: "Solo full-stack platform",
     description:
-      "A job application platform with application tracking, Kanban workflows, analytics and AI resume matching, built on an ASP.NET Core backend.",
+      "A job application platform that modernises a legacy C++ console app into an ASP.NET Core API, a Next.js web app and a Python AI service for resume matching.",
     problem:
       "Job seekers need more than a spreadsheet: structured application data, workflow visibility, resume assets and analytics in one reliable system.",
     solution:
-      "A modular ASP.NET Core backend with stateless JWT authentication, normalized PostgreSQL schemas and REST APIs, plus a Python service that scores resume-to-job fit.",
+      "An ASP.NET Core backend with JWT auth, EF Core on PostgreSQL and REST APIs for applications, a Kanban board and analytics; a Python FastAPI service scores resume-to-job fit; and a migration script moves the legacy data.",
     architecture:
-      "ASP.NET Core modular monolith organized as Controllers, Services and EF Core data access over PostgreSQL. A Python TF-IDF and cosine similarity service handles resume matching, and a web frontend consumes the API end to end.",
+      "A layered ASP.NET Core monolith (Controllers, Services, EF Core data access) over PostgreSQL. The backend calls a Python FastAPI service that combines TF-IDF cosine similarity, a scikit-learn domain classifier and skills overlap into a weighted ATS score. A Next.js 15 / React 19 frontend consumes the API, and Docker Compose runs the stack.",
     challenges: [
       "Avoiding premature microservices complexity",
-      "Keeping backend boundaries clean while moving fast solo",
-      "Modeling users, applications, workflow stages, analytics and resumes",
-      "Testing backend flows with confidence"
+      "Moving data out of a legacy C++ console app",
+      "Modeling applications, workflow stages, analytics and resumes",
+      "Testing backend logic with confidence"
     ],
     decisions: [
-      "Chose a modular monolith with clean internal boundaries",
-      "Used EF Core with a normalized PostgreSQL schema for relational integrity",
-      "Designed stateless JWT authentication",
-      "Verified flows with 21 xUnit tests and Playwright end-to-end tests"
+      "Chose a layered monolith and kept only the AI service separate",
+      "EF Core with a normalized PostgreSQL schema",
+      "Stateless JWT auth with BCrypt-hashed passwords",
+      "20 xUnit test cases on the services and Playwright UI tests on the frontend"
     ],
-    stack: ["C#", "ASP.NET Core", "Entity Framework Core", "PostgreSQL", "JWT", "Python", "TF-IDF", "xUnit", "Playwright"],
-    metrics: ["21 xUnit tests passing", "Modular monolith", "JWT auth", "Normalized PostgreSQL"],
+    stack: ["C#", "ASP.NET Core", "EF Core", "PostgreSQL", "JWT", "Python", "FastAPI", "scikit-learn", "Next.js", "React", "xUnit", "Playwright", "Docker"],
+    metrics: ["20 xUnit test cases", "Legacy C++ → .NET", "Weighted ATS scoring", "Docker Compose"],
     links: { github: "https://github.com/abdulsami334/ApplyFlow-AI" }
   },
   {
     title: "Mosque Locator",
+    tier: "flagship",
     category: "Mobile",
     status: "Flutter app + REST API",
     description:
@@ -231,9 +242,9 @@ export const projects: Project[] = [
     problem:
       "Mosque details such as prayer times and facilities are scattered and go out of date, and anyone adding a mosque needs a check so the map stays accurate.",
     solution:
-      "Users find mosques near their GPS location. Signed-in contributors add mosques with photos, prayer times and amenities, and admins review contributors and submissions.",
+      "Users find mosques near their GPS location, see prayer times and amenities, and get in-app directions. Signed-in contributors add mosques, and an admin must approve each contributor first.",
     architecture:
-      "Flutter client (Google Maps, Geolocator, Provider) calling an Express 5 REST API. MongoDB stores mosques as GeoJSON points with a 2dsphere index, JWT middleware protects write routes and an admin middleware guards review routes. Photos upload through Multer to Cloudinary.",
+      "A Flutter client (Google Maps, Geolocator, Directions API, Provider) calls an Express 5 REST API. MongoDB stores mosques as GeoJSON points with a 2dsphere index; JWT middleware protects write routes and an admin middleware guards approval routes. Contributor profile photos upload through Multer to Cloudinary.",
     challenges: [
       "Nearby search over coordinates, not text",
       "Stopping the same mosque from being added twice",
@@ -241,11 +252,11 @@ export const projects: Project[] = [
     ],
     decisions: [
       "GeoJSON points with a 2dsphere index and $near queries",
-      "Rejected a new mosque with the same name within 1 km",
-      "JWT with bcrypt-hashed passwords, plus a separate admin role check"
+      "Checks the nearest mosque within 1 km and rejects a duplicate name",
+      "JWT with bcrypt-hashed passwords, plus admin approval of contributors"
     ],
     stack: ["Flutter", "Dart", "Google Maps", "Node.js", "Express", "MongoDB", "JWT", "Cloudinary"],
-    metrics: ["Geospatial $near search", "1 km duplicate check", "JWT + admin roles", "Separate app and API repos"],
+    metrics: ["Geospatial $near search", "1 km duplicate check", "Contributor approval", "In-app directions"],
     links: {
       github: "https://github.com/abdulsami334/Mosque-Locator-Frontend",
       githubBackend: "https://github.com/abdulsami334/Mosque-Locator-Backend"
@@ -253,16 +264,17 @@ export const projects: Project[] = [
   },
   {
     title: "UrbanEye",
+    tier: "more",
     category: "Mobile",
     status: "Flutter app + 2 Node services",
     description:
-      "A Flutter app where citizens report electricity, gas, water and streetlight problems with a photo and a map location, and admins review them. It runs on two Express and MongoDB services, one for users and one for reports.",
+      "Citizens report electricity, gas, water and streetlight problems with a photo and a map pin, and track them; admins review and accept reports. A Flutter app on two Express + MongoDB services that share one JWT.",
     problem:
       "Utility complaints are made by phone or in person, with no exact location, no photo and no way for the citizen to follow up.",
     solution:
       "Citizens file a report with a photo and a pin on Google Maps and track its status in My Reports. Admins see every report with pending and accepted counts and accept them.",
     architecture:
-      "Flutter client with Provider state (auth and reports) calling two Express 5 services on MongoDB: a user service for signup, login and Cloudinary profile photos, and a report service for multipart report uploads and admin-only status changes. Both verify the same JWT, which the app keeps in SharedPreferences.",
+      "Flutter client with Provider state calling two Express 5 services on MongoDB: a user service for signup, login and Cloudinary profile photos, and a report service for multipart report uploads (photos stored on the server) and admin-only status changes. Both verify the same JWT.",
     challenges: [
       "Turning a map tap into a usable street address",
       "Sending a photo, text and location in one authenticated request",
@@ -273,8 +285,8 @@ export const projects: Project[] = [
       "Multipart upload with a Bearer token for each report",
       "Split users and reports into separate services that share one JWT secret"
     ],
-    stack: ["Flutter", "Dart", "Provider", "Google Maps", "Node.js", "Express", "MongoDB", "JWT", "Cloudinary"],
-    metrics: ["2 backend services", "JWT + bcrypt auth", "Map + reverse geocoding", "Admin review dashboard"],
+    stack: ["Flutter", "Dart", "Provider", "Google Maps", "Node.js", "Express", "MongoDB", "JWT"],
+    metrics: ["Tap-to-pin map with reverse geocoding", "Photo and location in one authenticated upload", "Separate user and report services"],
     links: {
       github: "https://github.com/abdulsami334/UrbanEye-Frontend.",
       githubBackend: "https://github.com/abdulsami334/UrbanEye-Backend-Report-Service"
@@ -282,15 +294,16 @@ export const projects: Project[] = [
   },
   {
     title: "FlashCraft",
+    tier: "more",
     category: "Mobile",
     status: "Flutter + on-device OCR + Gemini",
     description:
-      "A study app that reads text from photos of notes on the device and asks Google Gemini for the key topics, shown as cards you can copy or share.",
+      "Reads text from photos of notes on the phone with ML Kit and asks Gemini for the key topics, ready to copy or share.",
     problem: "Students have pages of handwritten or printed notes and need the main topics out of them quickly.",
     solution:
-      "Pick several note images or take a photo. The app reads the text on the phone with ML Kit, sends it to Gemini, and shows one card per key topic.",
+      "Pick several note images or take a photo. The app reads the text on the phone with ML Kit, sends it to Gemini, and shows the key topics Gemini returns, ready to copy or share.",
     architecture:
-      "Flutter client: image_picker for gallery and camera, Google ML Kit text recognition on the device with a script picker (Latin, Chinese, Japanese, Korean, Devanagari), then a Gemini REST call. Provider holds the loading state and results.",
+      "Flutter client: image_picker and file_picker for camera and gallery, Google ML Kit text recognition on the device with a script picker, then a Gemini REST call. Provider holds the loading state and results.",
     challenges: ["Reading text from photos in different scripts", "Turning raw OCR text into useful topics", "Keeping the UI responsive during OCR and the AI call"],
     decisions: [
       "Ran OCR on the device so images never leave the phone",
@@ -298,58 +311,92 @@ export const projects: Project[] = [
       "Shimmer placeholders while Gemini responds"
     ],
     stack: ["Flutter", "Dart", "Google ML Kit", "Gemini API", "Provider"],
-    metrics: ["On-device OCR", "5 scripts supported", "Gemini topic extraction", "Copy and share cards"],
+    metrics: ["On-device OCR in 5 scripts", "Images never leave the phone", "Re-scans when the script changes"],
     links: { github: "https://github.com/abdulsami334/FlashCraft-Frontend" }
   },
   {
-    title: "YouTube AI Analyzer Agent",
-    category: "LLM Systems",
-    status: "Agentic AI system",
-    description: "An AI agent that extracts YouTube video metadata and generates summaries, insights and task-oriented analysis.",
-    problem: "Video content is information-rich but slow to inspect manually, especially when users need structured insights instead of passive viewing.",
-    solution: "A Python agent built with Agno that orchestrates metadata extraction, prompt steps, summarization and insight generation.",
-    architecture: "Python agent workflow: video metadata extraction, prompt orchestration, LLM reasoning steps, summary generation and structured insight output.",
-    challenges: ["Designing useful multi-step agent behaviour", "Keeping prompt orchestration understandable", "Turning unstructured video context into structured output"],
-    decisions: ["Used Agno to structure the agent workflow", "Modeled the work as a task pipeline instead of a single prompt", "Focused on summaries and insights a user can act on"],
-    stack: ["Python", "Agno", "LLMs", "Prompt Orchestration", "Agentic Workflows"],
-    metrics: ["Agent workflow", "Metadata extraction", "AI summaries", "Structured insights"],
-    links: { github: "https://github.com/abdulsami334/firstagent_with_agno" }
-  },
-  {
-    title: "AI Dialogue Summarizer",
-    category: "LLM Systems",
-    status: "Transformer inference API",
-    description: "A FastAPI summarization service using Hugging Face T5 Transformers to compress long dialogues into quick summaries.",
-    problem: "Long conversations are slow to scan and hard to turn into useful summaries without model-specific preprocessing.",
-    solution: "A Python inference API with dialogue preprocessing, beam search decoding and GPU-aware execution.",
-    architecture: "FastAPI backend, regex preprocessing pipeline, T5 model inference with a CUDA/MPS acceleration path, structured summary response.",
-    challenges: ["Balancing summary quality with latency", "Cleaning noisy dialogue text", "Serving a transformer model behind an API"],
-    decisions: ["Used FastAPI for async-friendly Python serving", "Applied regex preprocessing before inference", "Tuned beam search for quality"],
-    stack: ["Python", "FastAPI", "Hugging Face", "T5 Transformers", "CUDA", "MPS"],
-    metrics: ["T5 Transformer", "Beam search decoding", "GPU-aware inference", "FastAPI service"],
-    links: { github: "https://github.com/abdulsami334/Text-Summarizer-Using-Huggingface-Transformer" }
-  },
-  {
     title: "CreditWise Loan Approval",
+    tier: "more",
     category: "Applied AI",
-    status: "Machine learning analysis",
-    description: "A notebook-based loan approval project exploring credit decisioning and model-driven financial classification.",
-    problem: "Loan decisions need structured analysis of applicant data, feature relationships and model behaviour before a recommendation can be trusted.",
-    solution: "A data science workflow for credit approval analysis with notebook-based experimentation and model evaluation.",
-    architecture: "Notebook pipeline for data inspection, feature analysis, model training and evaluation, and approval-oriented interpretation.",
-    challenges: ["Reasoning about financial decision features", "Keeping model output explainable", "Turning experiments into a clear story"],
-    decisions: ["Kept the analysis explainable", "Evaluated models before drawing conclusions", "Used it to practise classical ML outside LLM systems"],
-    stack: ["Python", "Jupyter Notebook", "Machine Learning", "Data Analysis"],
-    metrics: ["Applied ML workflow", "Financial classification", "Model evaluation"],
+    status: "Learning project",
+    description: "A notebook comparing Logistic Regression, KNN and Naive Bayes for loan approval on 1,000 applicant records.",
+    problem: "Loan decisions need structured analysis of applicant data and model behaviour before a recommendation can be trusted.",
+    solution: "A notebook workflow: cleaning, encoding and correlation analysis, then three classifiers compared on an 80/20 split.",
+    architecture: "Jupyter notebook: imputation, label and one-hot encoding, correlation analysis, StandardScaler, then Logistic Regression, KNN and Gaussian Naive Bayes with confusion matrices.",
+    challenges: ["Handling missing applicant data", "Comparing models on more than accuracy"],
+    decisions: ["Compared three classifiers and chose Naive Bayes for precision", "Used it to practise classical ML outside LLM systems"],
+    stack: ["Python", "Jupyter", "pandas", "scikit-learn"],
+    metrics: ["Imputation, encoding and correlation analysis", "Logistic Regression accuracy 0.865, F1 0.777", "Chose Naive Bayes for precision"],
     links: { github: "https://github.com/abdulsami334/CreditWise-Loan-Approval" }
   }
 ];
+
+export const capabilitiesIntro = {
+  eyebrow: "What I Can Build",
+  title: "Software that turns real workflows into working systems.",
+  description:
+    "I'm a software engineer first. I design backends, connect systems and add AI where it removes real manual work. Below is what I can build, with links to the work that proves it."
+};
+
+export const capabilities: Capability[] = [
+  {
+    title: "AI Automation",
+    tagline: "Automate the repetitive steps people still do by hand.",
+    icon: Bot,
+    items: ["AI-powered workflow automation", "Voice agents and intelligent assistants", "Document data extraction and processing"],
+    proofLabel: "Built",
+    proof: "AI Calling Assistant (a voice agent automating a healthcare intake step, in UAT). Related: FlashCraft (on-device OCR + LLM topic extraction)."
+  },
+  {
+    title: "Backend & Business Systems",
+    tagline: "Reliable APIs and data models that business software runs on.",
+    icon: ServerCog,
+    items: ["Custom APIs and backend systems", "Database-driven applications", "Business software integration"],
+    proofLabel: "Built",
+    proof: "ApplyFlow AI (ASP.NET Core + PostgreSQL), CropGuard AI (ASP.NET Core 10 + SQL Server, background jobs), Mosque Locator (Express + MongoDB geospatial)."
+  },
+  {
+    title: "AI & System Integration",
+    tagline: "Add AI to the software a business already uses, without replacing it.",
+    icon: Workflow,
+    items: ["AI integration with existing software", "ERP/CRM and database integrations", "Automated data processing workflows"],
+    proofLabel: "Built",
+    proof: "AI Calling Assistant (integrated with an existing EMR through its REST API), CropGuard AI (.NET backend calling a Python ML service). ERP/CRM integration is offered as a capability, not a past project."
+  }
+];
+
+export const solutionExample = {
+  eyebrow: "Example solution area",
+  title: "Logistics Document Automation",
+  badge: "Proposed solution · not a completed client project",
+  problem:
+    "Shipping teams check Commercial Invoices, Packing Lists and Bills of Lading against each other by hand. A mismatch in quantity, weight or consignee can delay clearance.",
+  steps: [
+    { title: "Collect", detail: "Upload the Commercial Invoice, Packing List and Bill of Lading (PDF or scan)." },
+    {
+      title: "Extract",
+      detail:
+        "OCR plus an LLM with structured output pulls key fields: invoice and B/L numbers, shipper and consignee, goods descriptions, quantities, package counts, gross and net weights, and the HS codes as written on each document."
+    },
+    { title: "Compare", detail: "The system cross-checks matching fields across the three documents." },
+    { title: "Flag", detail: "Each mismatch is highlighted with the values from each document." },
+    {
+      title: "Review",
+      detail:
+        "A person reviews every document and approves or corrects each flagged field. HS codes are shown as extracted values, not classified or confirmed by AI. Human review is mandatory."
+    },
+    { title: "Export", detail: "Approved data goes out as JSON/CSV or through an API into the company's existing system." }
+  ],
+  stack: ["Python (FastAPI)", "OCR", "LLM with structured output", "C# (ASP.NET Core)", "SQL Server"],
+  closing:
+    "The same extract → compare → review pattern fits purchase orders and invoices, insurance claims, onboarding documents and other document-heavy workflows."
+};
 
 export const architectureGallery: ArchitectureItem[] = [
   {
     title: "AI Calling Pipeline",
     description: "How one intake call flows from the EMR queue to a finished English summary, in real time.",
-    nodes: ["EMR Queue", "Worker", "Infobip Call", "WebSocket Media Server", "Speech to Text", "Azure OpenAI", "Text to Speech", "EMR Summary"]
+    nodes: ["EMR Queue", "Worker", "Phone Call", "WebSocket Media Server", "Speech to Text", "Azure OpenAI", "Text to Speech", "EMR Summary"]
   },
   {
     title: "CropGuard Scan Pipeline",
@@ -358,7 +405,7 @@ export const architectureGallery: ArchitectureItem[] = [
   },
   {
     title: "Scan Jobs and SMS Outbox",
-    description: "CropGuard's backend design: uploads return immediately, a worker processes scans, and alerts retry until delivered.",
+    description: "CropGuard's backend design: uploads return immediately, a worker processes scans, and it queues SMS alerts with retry handling; SMS provider integration is pending.",
     nodes: ["Upload", "Queued Scan", "202 Accepted", "Background Worker", "ML Service", "Findings", "SMS Outbox + Retries"]
   },
   {
@@ -372,14 +419,9 @@ export const architectureGallery: ArchitectureItem[] = [
     nodes: ["Login", "Password Hash Check", "JWT Issue", "Role Policy", "Protected API"]
   },
   {
-    title: "ApplyFlow Modular Monolith",
-    description: "A pragmatic ASP.NET Core architecture with clean boundaries and a separate Python matching service.",
-    nodes: ["Web UI", "ASP.NET Controllers", "Services", "EF Core", "PostgreSQL", "Python Matching"]
-  },
-  {
-    title: "Agentic AI Workflow",
-    description: "A task-oriented workflow for metadata extraction, prompt orchestration, LLM reasoning and structured insights.",
-    nodes: ["Video URL", "Metadata Extractor", "Agno Agent", "LLM Step", "Summary", "Insights"]
+    title: "ApplyFlow Layered Monolith",
+    description: "One ASP.NET Core API in Controllers, Services and EF Core layers, with only the Python AI matching service kept separate.",
+    nodes: ["Next.js UI", "ASP.NET Controllers", "Services", "EF Core", "PostgreSQL", "Python AI Service"]
   }
 ];
 
