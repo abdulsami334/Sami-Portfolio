@@ -19,9 +19,8 @@ export function HeroSection() {
           </Reveal>
           <HeroTitle />
           <Reveal delay={0.15}>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">{profile.heroSubheadline}</p>
             {profile.heroSupporting.map((paragraph) => (
-              <p key={paragraph} className="mt-4 max-w-2xl leading-8 text-muted-foreground">{paragraph}</p>
+              <p key={paragraph} className="mt-4 max-w-2xl first:mt-7 leading-8 text-muted-foreground">{paragraph}</p>
             ))}
           </Reveal>
           <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-3">

@@ -34,8 +34,6 @@ export const profile = {
   headline: "I build AI and backend systems that hold up outside the demo: voice agents, computer vision and the APIs around them.",
   intro:
     "Junior AI Developer at ChildLife Foundation, working in Python (FastAPI) and C# (ASP.NET Core, SQL Server). I start from the real-world problem, weigh the trade-offs, and test against real calls, real field images and real users before calling something done.",
-  heroSubheadline:
-    "Software Engineer building AI-driven automation, backend systems, and intelligent integrations with Python and C#.",
   heroSupporting: [
     "Building meaningful technology requires curiosity, strong engineering, and the ability to solve problems from the ground up.",
     "Currently at ChildLife Foundation, I work on AI-driven solutions that bring intelligent automation into real-world healthcare workflows, combining software engineering with practical AI applications."
