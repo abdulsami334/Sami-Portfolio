@@ -35,7 +35,7 @@ export const profile = {
   intro:
     "Junior AI Developer at ChildLife Foundation, working in Python (FastAPI) and C# (ASP.NET Core, SQL Server). I start from the real-world problem, weigh the trade-offs, and test against real calls, real field images and real users before calling something done.",
   heroSubheadline:
-    "I'm a Software Engineer using Python, C# and AI to build backend systems, automation and integrations that improve real business workflows.",
+    "Software Engineer building AI-driven automation, backend systems, and intelligent integrations with Python and C#.",
   heroSupporting:
     "At ChildLife Foundation, I built an AI voice agent that helps automate a healthcare intake workflow: it speaks with parents in Urdu and Punjabi and prepares a summary for the clinical team. It is currently in user acceptance testing.",
   heroPhrases: ["AI agents and voice automation", "Backend APIs in Python and C#", "System and API integrations", "Computer vision for the field"],
@@ -55,7 +55,7 @@ export const recruiterSignals = [
 ];
 
 export const about =
-  "Abdul Sami Ghuri builds AI and backend systems for people with real problems. At ChildLife Foundation he works with doctors on an AI voice agent that phones parents in Urdu or Punjabi and writes an English summary into the existing .NET EMR. In his final year project he leads AI and backend work on CropGuard AI, a crop disease field scanner. He measures honestly, reports the weak numbers next to the strong ones, and prefers the simplest design that survives production.";
+  "Driven by curiosity and a passion for engineering, I enjoy designing software architectures, solving complex technical challenges, and exploring how technology can be made better. From system design to AI-powered applications, I’m always looking for smarter ways to turn ideas into reliable, well-engineered solutions.";
 
 export const skills: SkillGroup[] = [
   {

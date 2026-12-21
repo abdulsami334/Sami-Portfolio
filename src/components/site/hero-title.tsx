@@ -19,13 +19,13 @@ export function HeroTitle() {
   return (
     <h1 ref={ref} className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
       <span className="inline-block">I</span>{" "}
-      <span className="inline-block">build</span>{" "}
-      <span className="inline-block text-accent">AI-powered</span>{" "}
-      <span className="inline-block text-accent">systems</span>{" "}
-      <span className="inline-block">that</span>{" "}
-      <span className="inline-block">solve</span>{" "}
-      <span className="inline-block">real-world</span>{" "}
-      <span className="inline-block">problems.</span>
+      <span className="inline-block">turn</span>{" "}
+      <span className="inline-block">complex</span>{" "}
+      <span className="inline-block">workflows</span>{" "}
+      <span className="inline-block">into</span>{" "}
+      <span className="inline-block text-accent">intelligent,</span>{" "}
+      <span className="inline-block text-accent">automated</span>{" "}
+      <span className="inline-block">systems.</span>
     </h1>
   );
 }

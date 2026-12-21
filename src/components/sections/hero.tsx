@@ -14,7 +14,7 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
         <div>
           <Reveal className="mb-6 flex flex-wrap items-center gap-3">
-            <Badge>AI Engineer · Software Engineering</Badge>
+            <Badge>AI Engineer · Automation & Backend Engineering</Badge>
             <TypingLine phrases={profile.heroPhrases} />
           </Reveal>
           <HeroTitle />
