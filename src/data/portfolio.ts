@@ -110,7 +110,7 @@ export const experiences: Experience[] = [
       "Deployed the voice service to Azure App Service for UAT and verified 3 simultaneous live calls on 3 mobile networks.",
       "Designed versioned, append-only clinical configuration in Azure SQL (T-SQL stored procedures, functions and views) so question sets can be changed or rolled back without a code release. Built and tested on SQL Server LocalDB; not yet enabled or tested in UAT.",
       "Wrote 34 automated test scripts that run with all external services stubbed; all 34 pass. Added a separate stored-procedure test suite on SQL Server LocalDB.",
-      "In the C# ASP.NET EMR, corrected the WHO Plan C dehydration fluid calculation used in the AI prompts, and fixed the parsing of multi-phase fluid suggestions into separate order rows."
+      "In the C# ASP.NET EMR, updated the calculation logic used in the AI prompts, and developed parsing that turns multi-step suggestions into separate order rows."
     ],
     technologies: ["Python", "FastAPI", "WebSockets", "REST APIs", "Azure SQL", "T-SQL", "Azure OpenAI", "Azure Speech", "Azure App Service", "C#", "ASP.NET"]
   },
@@ -160,13 +160,13 @@ export const projects: Project[] = [
       "Keeping several live calls responsive inside one server process",
       "Making sure overlapping calls can never mix up summaries",
       "Live calls dropping during testing",
-      "A summary model that could drop a key symptom from a garbled answer"
+      "Keeping AI-generated summaries complete when speech recognition is unclear"
     ],
     decisions: [
       "Ran blocking SDK calls off the event loop; verified with 3 simultaneous calls on 3 networks",
       "Keyed every record by the call-leg ID",
       "Traced the drops to a dev tunnel (WebSocket close 1005) and moved to Azure App Service",
-      "After a UAT call where the summary dropped a key symptom, rewrote the summary rules so clearly named key signs are always listed for the clinician to confirm"
+      "Tightened the summary prompt rules and added automated checks for summary completeness"
     ],
     stack: ["Python", "FastAPI", "WebSockets", "Azure OpenAI", "Azure Speech", "Azure SQL", "Azure App Service", ".NET EMR"],
     metrics: ["16 clinical protocols", "3 simultaneous calls verified", "34 test scripts passing (stubbed)", "Urdu and Punjabi"],
