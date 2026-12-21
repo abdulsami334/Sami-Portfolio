@@ -13,7 +13,7 @@ export function Navbar() {
 
   return (
     <header className="fixed left-0 right-0 top-4 z-40 px-4">
-      <nav className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full px-3 py-2">
+      <nav aria-label="Main" className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full px-3 py-2">
         <a href="#top" className="flex items-center gap-3 px-2">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">SG</span>
           <span className="hidden text-sm font-medium sm:block">{profile.name}</span>
@@ -30,14 +30,16 @@ export function Navbar() {
           <Button asChild variant="accent" size="sm" className="hidden rounded-full sm:inline-flex">
             <a href="#contact">Contact</a>
           </Button>
-          <Button aria-label="Open menu" variant="ghost" size="icon" className="rounded-full lg:hidden" onClick={() => setOpen((value) => !value)}>
+          <Button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} variant="ghost" size="icon" className="rounded-full lg:hidden" onClick={() => setOpen((value) => !value)}>
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
         </div>
       </nav>
       <AnimatePresence>
         {open ? (
-          <motion.div
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -48,7 +50,7 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-          </motion.div>
+          </motion.nav>
         ) : null}
       </AnimatePresence>
     </header>

@@ -25,6 +25,18 @@ export function HeroSection() {
           </Reveal>
           <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" variant="accent" className="rounded-full">
+              <a href="#services">
+                <ArrowDown className="h-4 w-4" />
+                See services
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full">
+              <a href="#contact">
+                <Mail className="h-4 w-4" />
+                Get in touch
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full">
               <a href={profile.resume} download>
                 <Download className="h-4 w-4" />
                 Resume
@@ -42,12 +54,6 @@ export function HeroSection() {
                 LinkedIn
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
-              <a href={`mailto:${profile.email}`}>
-                <Mail className="h-4 w-4" />
-                Get in touch
-              </a>
-            </Button>
           </Reveal>
         </div>
         <Reveal delay={0.2} className="glass rounded-lg p-4">
@@ -60,7 +66,7 @@ export function HeroSection() {
               </div>
             ))}
           </div>
-          <a href="#about" className="mt-4 flex items-center justify-between rounded-md border bg-background/42 p-4 text-sm text-muted-foreground hover:text-foreground">
+          <a href="#projects" className="mt-4 flex items-center justify-between rounded-md border bg-background/42 p-4 text-sm text-muted-foreground hover:text-foreground">
             See the work behind it
             <ArrowDown className="h-4 w-4" />
           </a>

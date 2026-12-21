@@ -37,6 +37,7 @@ export function ProjectsSection() {
                         <Badge className="border-accent/50 text-accent">Flagship</Badge>
                         <Badge>{project.category}</Badge>
                         <Badge>{project.status}</Badge>
+                        {project.ownership ? <Badge>{project.ownership}</Badge> : null}
                       </div>
                       <h3 className="mt-6 text-3xl font-semibold tracking-tight">{project.title}</h3>
                       <p className="mt-4 leading-7 text-muted-foreground">{project.description}</p>
@@ -88,6 +89,7 @@ export function ProjectsSection() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge>{project.category}</Badge>
                   <Badge>{project.status}</Badge>
+                  {project.ownership ? <Badge>{project.ownership}</Badge> : null}
                 </div>
                 <h4 className="mt-5 text-xl font-semibold tracking-tight">{project.title}</h4>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.description}</p>

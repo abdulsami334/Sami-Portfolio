@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Copy, Download, Mail, MapPin, Phone } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -64,10 +65,19 @@ export function ResumeContactSection() {
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-accent">Contact</p>
           <h2 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Let’s build reliable AI software.</h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Available for AI engineering, backend (Python / .NET) and forward deployed engineering roles where production judgment matters.
+            <strong className="font-semibold text-foreground">For businesses:</strong> Tell me about a task your team repeats every day. I&apos;m happy to talk through workflow automation, custom software, or connecting the systems you already use.
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
+            <strong className="font-semibold text-foreground">For employers:</strong> I&apos;m open to AI engineering, backend (Python / .NET) and forward deployed engineering roles.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" variant="accent" className="rounded-full">
+              <a href={profile.whatsapp} target="_blank" rel="noreferrer">
+                <SiWhatsapp className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full">
               <a href={`mailto:${profile.email}`}>
                 <Mail className="h-4 w-4" />
                 Email Sami

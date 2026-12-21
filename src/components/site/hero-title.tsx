@@ -7,7 +7,7 @@ export function HeroTitle() {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const words = ref.current.querySelectorAll("span");
     gsap.fromTo(
       words,

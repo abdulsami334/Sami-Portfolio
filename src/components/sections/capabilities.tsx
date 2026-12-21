@@ -7,7 +7,7 @@ import { capabilities, capabilitiesIntro, profile, solutionExample } from "@/dat
 
 export function CapabilitiesSection() {
   return (
-    <section id="capabilities" className="px-4 py-24">
+    <section id="services" className="px-4 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow={capabilitiesIntro.eyebrow} title={capabilitiesIntro.title} description={capabilitiesIntro.description} />
 

@@ -11,7 +11,7 @@ import { ResumeContactSection } from "@/components/sections/resume-contact";
 import { SkillsSection } from "@/components/sections/skills";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
-import { profile, projects, skills } from "@/data/portfolio";
+import { profile, skills } from "@/data/portfolio";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -33,12 +33,7 @@ const structuredData = {
     "@type": "Occupation",
     name: profile.role,
     skills: ["AI Engineering", "Backend Engineering", "Voice AI", "Computer Vision", "API Design", "Python", "C#"]
-  },
-  makesOffer: projects.map((project) => ({
-    "@type": "CreativeWork",
-    name: project.title,
-    description: project.description
-  }))
+  }
 };
 
 export default function Home() {
@@ -49,11 +44,11 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <CapabilitiesSection />
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
-        <CapabilitiesSection />
         <ArchitectureSection />
         <GitHubSection />
         <AchievementsSection />

@@ -25,6 +25,7 @@ export type Project = {
   tier: "flagship" | "more";
   category: "Voice AI" | "Computer Vision" | "Backend Systems" | "Applied AI" | "Mobile";
   status: string;
+  ownership?: string;
   description: string;
   problem: string;
   solution: string;

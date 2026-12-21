@@ -27,15 +27,16 @@ export const profile = {
   location: "Karachi, Pakistan",
   email: "abdulsamig334@gmail.com",
   phone: "+92 321 2893105",
+  whatsapp: "https://wa.me/923212893105?text=Hi%20Sami%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20",
   github: "https://github.com/abdulsami334",
   linkedin: "https://www.linkedin.com/in/sami-ghouri-2819ba25a/",
   website: "https://sami-portfolio-ebon.vercel.app",
   resume: "/Resume-Abdul-Sami-Ghuri-AI-and-Backend.pdf",
-  headline: "I build AI and backend systems that hold up outside the demo: voice agents, computer vision and the APIs around them.",
+  headline: "AI engineer and software developer building workflow automation, voice agents, backend systems and integrations with Python and C#.",
   intro:
     "Junior AI Developer at ChildLife Foundation, working in Python (FastAPI) and C# (ASP.NET Core, SQL Server). I start from the real-world problem, weigh the trade-offs, and test against real calls, real field images and real users before calling something done.",
   heroSupporting: [
-    "Building meaningful technology requires curiosity, strong engineering, and the ability to solve problems from the ground up.",
+    "I build software that can take over repetitive tasks, from document processing and data entry to follow-ups and connecting disconnected systems.",
     "Currently at ChildLife Foundation, I work on AI-driven solutions that bring intelligent automation into real-world healthcare workflows, combining software engineering with practical AI applications."
   ],
   heroPhrases: ["AI agents and voice automation", "Backend APIs in Python and C#", "System and API integrations", "Computer vision for the field"],
@@ -237,6 +238,7 @@ export const projects: Project[] = [
     tier: "flagship",
     category: "Mobile",
     status: "Flutter app + REST API",
+    ownership: "Personal Project · Solo",
     description:
       "A Flutter app that finds nearby mosques on a map, backed by a Node.js API with MongoDB geospatial search and a contributor and admin review workflow.",
     problem:
@@ -267,6 +269,7 @@ export const projects: Project[] = [
     tier: "more",
     category: "Mobile",
     status: "Flutter app + 2 Node services",
+    ownership: "Personal Project · Solo",
     description:
       "Citizens report electricity, gas, water and streetlight problems with a photo and a map pin, and track them; admins review and accept reports. A Flutter app on two Express + MongoDB services that share one JWT.",
     problem:
@@ -297,6 +300,7 @@ export const projects: Project[] = [
     tier: "more",
     category: "Mobile",
     status: "Flutter + on-device OCR + Gemini",
+    ownership: "Personal Project · Solo",
     description:
       "Reads text from photos of notes on the phone with ML Kit and asks Gemini for the key topics, ready to copy or share.",
     problem: "Students have pages of handwritten or printed notes and need the main topics out of them quickly.",
@@ -332,10 +336,10 @@ export const projects: Project[] = [
 ];
 
 export const capabilitiesIntro = {
-  eyebrow: "What I Can Build",
+  eyebrow: "Services",
   title: "Software that turns real workflows into working systems.",
   description:
-    "I'm a software engineer first. I design backends, connect systems and add AI where it removes real manual work. Below is what I can build, with links to the work that proves it."
+    "I'm a software engineer first. I design backends, connect systems and add AI where it removes real manual work. Below is what I can build, with related work from my job and my projects."
 };
 
 export const capabilities: Capability[] = [
@@ -344,29 +348,29 @@ export const capabilities: Capability[] = [
     tagline: "Automate the repetitive steps people still do by hand.",
     icon: Bot,
     items: ["AI-powered workflow automation", "Voice agents and intelligent assistants", "Document data extraction and processing"],
-    proofLabel: "Built",
-    proof: "AI Calling Assistant (a voice agent automating a healthcare intake step, in UAT). Related: FlashCraft (on-device OCR + LLM topic extraction)."
+    proofLabel: "Related experience",
+    proof: "Employment: AI Calling Assistant at ChildLife Foundation (a voice agent automating a healthcare intake step, in UAT). Personal project: FlashCraft (on-device OCR + LLM topic extraction)."
   },
   {
     title: "Backend & Business Systems",
     tagline: "Reliable APIs and data models that business software runs on.",
     icon: ServerCog,
     items: ["Custom APIs and backend systems", "Database-driven applications", "Business software integration"],
-    proofLabel: "Built",
-    proof: "ApplyFlow AI (ASP.NET Core + PostgreSQL), CropGuard AI (ASP.NET Core 10 + SQL Server, background jobs), Mosque Locator (Express + MongoDB geospatial)."
+    proofLabel: "Related experience",
+    proof: "Personal projects: ApplyFlow AI (ASP.NET Core + PostgreSQL) and Mosque Locator (Express + MongoDB geospatial). Final year project: CropGuard AI (ASP.NET Core 10 + SQL Server, background jobs)."
   },
   {
     title: "AI & System Integration",
     tagline: "Add AI to the software a business already uses, without replacing it.",
     icon: Workflow,
     items: ["AI integration with existing software", "ERP/CRM and database integrations", "Automated data processing workflows"],
-    proofLabel: "Built",
-    proof: "AI Calling Assistant (integrated with an existing EMR through its REST API), CropGuard AI (.NET backend calling a Python ML service). ERP/CRM integration is offered as a capability, not a past project."
+    proofLabel: "Related experience",
+    proof: "Employment: AI Calling Assistant at ChildLife Foundation (integrated with an existing EMR through its REST API). Final year project: CropGuard AI (.NET backend calling a Python ML service). ERP/CRM integration is offered as a capability, not a past project."
   }
 ];
 
 export const solutionExample = {
-  eyebrow: "Example solution area",
+  eyebrow: "One example of document automation",
   title: "Logistics Document Automation",
   badge: "Proposed solution · not a completed client project",
   problem:

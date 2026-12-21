@@ -59,7 +59,7 @@ export function CommandPalette() {
     commandItem.action?.();
     if (commandItem.href) {
       if (commandItem.href.startsWith("#")) {
-        document.querySelector(commandItem.href)?.scrollIntoView({ behavior: "smooth" });
+        document.querySelector(commandItem.href)?.scrollIntoView();
       } else {
         window.open(commandItem.href, "_blank", "noopener,noreferrer");
       }
@@ -98,12 +98,13 @@ export function CommandPalette() {
                   <Search className="h-4 w-4 text-muted-foreground" />
                   <input
                     autoFocus
+                    aria-label="Search sections, projects and links"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search sections, projects, links..."
                     className="h-14 flex-1 bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground"
                   />
-                  <Dialog.Close className="rounded-full p-2 hover:bg-muted">
+                  <Dialog.Close aria-label="Close search" className="rounded-full p-2 hover:bg-muted">
                     <X className="h-4 w-4" />
                   </Dialog.Close>
                 </div>

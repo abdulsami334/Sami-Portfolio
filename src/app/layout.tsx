@@ -56,6 +56,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased">
+        <noscript>
+          <style>{`.loading-screen { display: none !important; } [style^="opacity:0"] { opacity: 1 !important; filter: none !important; transform: none !important; }`}</style>
+        </noscript>
         <Providers>{children}</Providers>
       </body>
     </html>

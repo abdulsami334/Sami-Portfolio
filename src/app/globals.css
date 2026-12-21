@@ -16,13 +16,13 @@
   --secondary-foreground: 220 22% 12%;
   --muted: 210 18% 89%;
   --muted-foreground: 220 9% 42%;
-  --accent: 168 42% 44%;
+  --accent: 168 52% 28%;
   --accent-foreground: 180 28% 97%;
   --destructive: 0 72% 50%;
   --destructive-foreground: 0 0% 100%;
   --border: 220 13% 84%;
   --input: 220 13% 84%;
-  --ring: 168 42% 44%;
+  --ring: 168 52% 28%;
   --radius: 0.75rem;
 }
 
@@ -141,6 +141,30 @@ body {
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, hsl(var(--accent) / 0.16), transparent 60%);
   filter: blur(6px);
+}
+
+/* Failsafe: if JavaScript never starts, hide the loading screen and reveal the content after 6s. */
+html:not([data-hydrated]) .loading-screen {
+  animation: failsafe-hide 0.4s ease-out 6s forwards;
+}
+
+html:not([data-hydrated]) main [style^="opacity:0"] {
+  animation: failsafe-show 0.4s ease-out 6s forwards;
+}
+
+@keyframes failsafe-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes failsafe-show {
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
