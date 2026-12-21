@@ -16,7 +16,7 @@ export function Navbar() {
       <nav className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full px-3 py-2">
         <a href="#top" className="flex items-center gap-3 px-2">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">SG</span>
-          <span className="hidden text-sm font-medium sm:block">{profile.displayName}</span>
+          <span className="hidden text-sm font-medium sm:block">{profile.name}</span>
         </a>
         <div className="hidden items-center gap-1 lg:flex">
           {navigation.slice(0, 7).map((item) => (
