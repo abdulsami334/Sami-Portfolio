@@ -23,7 +23,7 @@ import type { ArchitectureItem, Capability, Experience, Project, SkillGroup } fr
 export const profile = {
   name: "Abdul Sami Ghuri",
   displayName: "Abdul Sami",
-  role: "AI & Backend Engineer",
+  role: "AI & Automation Engineer",
   location: "Karachi, Pakistan",
   email: "abdulsamig334@gmail.com",
   phone: "+92 321 2893105",

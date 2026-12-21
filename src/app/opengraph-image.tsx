@@ -21,7 +21,7 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", fontSize: 28, letterSpacing: 2, textTransform: "uppercase", color: "#7dd3c7" }}>
-          AI + Backend Engineering
+          AI + Automation Engineering
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 88, fontWeight: 700, letterSpacing: -3 }}>{profile.name}</div>
